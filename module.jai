@@ -43,7 +43,8 @@ Clear :: (using q: *Queue) {
 
 Peek :: (using q: *Queue) -> bool, q.T {
    if (count == 0) {
-      return false, xx void;
+      default: q.T;
+      return false, default;
    }
 
    return true, array[head];
