@@ -50,6 +50,32 @@ Peek :: (using q: *Queue) -> bool, q.T {
    return true, array[head];
 }
 
+// Iterates from the front (next to be dequeued) to the back.
+// it_index is the logical position in the queue (0 == front).
+// Supports `for *` and `for <`. Modifying the queue while iterating asserts.
+for_expansion :: (q: *Queue, body: Code, flags: For_Flags) #expand {
+   REVERSE    :: cast(bool) (flags & .REVERSE);
+   DO_POINTER :: cast(bool) (flags & .POINTER);
+
+   start_version := q.version;
+
+   for <=REVERSE i: 0..q.count-1 {
+      assert(q.version == start_version, "Queue was modified during iteration.");
+
+      index := q.head + i;
+      if index >= q.array.count  index -= q.array.count;
+
+      #if DO_POINTER {
+         `it := *q.array[index];
+      } else {
+         `it := q.array[index];
+      }
+      `it_index := i;
+
+      #insert body;
+   }
+}
+
 #scope_module
 MINIMUM_GROW   :: 4;
 GROW_FACTOR    :: 2;
