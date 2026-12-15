@@ -53,7 +53,7 @@ Peek :: (using q: *Queue) -> bool, q.T {
 // Iterates from the front (next to be dequeued) to the back.
 // it_index is the logical position in the queue (0 == front).
 // Supports `for *` and `for <`. Modifying the queue while iterating asserts.
-for_expansion :: (q: *Queue, body: Code, flags: For_Flags) #expand {
+for_expansion :: (q: *Queue, body: Code, flags: For_Flags, iterators: Scope, body_scope: Scope) #expand {
    REVERSE    :: cast(bool) (flags & .REVERSE);
    DO_POINTER :: cast(bool) (flags & .POINTER);
 
@@ -66,13 +66,14 @@ for_expansion :: (q: *Queue, body: Code, flags: For_Flags) #expand {
       if index >= q.array.count  index -= q.array.count;
 
       #if DO_POINTER {
-         `it := *q.array[index];
+         it := *q.array[index];
       } else {
-         `it := q.array[index];
+         it := q.array[index];
       }
-      `it_index := i;
+      it_index := i;
 
-      #insert body;
+      #scope_bind(iterators)(it, it_index);
+      #insert,scope(body_scope) body;
    }
 }
 

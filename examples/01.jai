@@ -1,4 +1,4 @@
-#import,file "../Queue.jai";
+#import,file "../module.jai";
 #import "Basic";
 
 main :: () {

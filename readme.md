@@ -2,7 +2,7 @@ Original: https://github.com/dotnet/dotnet/blob/b0f34d51fccc69fd334253924abd8d68
 
 ## Example Program
 ```jai
-#import,file "../Queue.jai";
+#import,file "../module.jai";
 #import "Basic";
 
 main :: () {
